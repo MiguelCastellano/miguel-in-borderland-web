@@ -66,3 +66,11 @@ El error «negotiation of connection … failed» se refiere a la conexión entr
 En la televisión, abre «Conexión con datos». Crea una cuenta en Metered Open Relay y elige su plan gratuito. Genera una credencial TURN dedicada al juego. Copia el enlace de la API de esa credencial (tu aplicación .metered.live, ruta /api/v1/turn/credentials y apiKey de esa credencial). Pégalo en el panel y pulsa «Probar conexión». Solo se puede activar si la prueba obtiene una ruta de retransmisión. «Activar y reconectar sala» recarga la televisión manteniendo la sala. Después, presentador y jugadores deben volver a escanear los nuevos QR para recibir esa misma configuración.
 
 El enlace se conserva en sessionStorage y viaja en el fragmento de los QR; no se guarda en GitHub ni se manda como parámetro al alojamiento estático. El proveedor recibe su propia clave al consultar la API de credenciales. La configuración requiere una cuenta y credencial válidas, y sigue sujeta a la cuota del servicio. No se da por verificado un operador móvil hasta probarlo desde un teléfono real.
+
+### Móviles con resultados y clasificación
+
+Cada equipo ve en su móvil el resultado de la ronda tras la revelación: acierto o fallo en el quiz, puertas y predicciones, y resultado propio en las demás pruebas. La clasificación general muestra puesto y puntos, se actualiza al terminar las pruebas y refleja correcciones manuales. Al abrir la siguiente ronda se oculta la explicación anterior.
+
+Los móviles muestran una cuenta atrás en las rondas con límite. Al llegar a 00:00 se bloquean opciones y campos, aunque todavía no hayas pulsado revelar. El servidor rechaza también los envíos fuera de plazo. El reloj humano conserva su tiempo oculto como parte de sus reglas.
+
+El modo local comparte los estilos del presentador y la televisión con la web, incluido QR público de jugadores, ampliación de QR y acceso privado del presentador. Escanear el QR local basta para escribir el nombre; la clave del presentador sigue separada. Mantén abierto `node server.mjs` y conecta los móviles al mismo wifi.
