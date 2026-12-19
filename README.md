@@ -43,7 +43,7 @@ En Clasificación, **Cerrar concurso y proclamar ganador** muestra el podio. Si 
 
 ## Conexión y guardado
 
-Necesita internet, pero no compartir wifi. PeerJS/WebRTC conecta los navegadores; no hay que arrancar un servidor local. Algunas redes bloquean WebRTC: si ocurre, probad otra conexión. Mantened abiertos y activos televisión y presentador. No bloqueéis ni suspendáis el ordenador.
+Necesita internet. Para la partida, el mismo wifi es la opción más fiable. Usar redes distintas o datos móviles depende de la conexión directa o de un servicio TURN de retransmisión operativo; no está garantizado con los servidores predeterminados. PeerJS/WebRTC conecta los navegadores; no hay que arrancar un servidor local. Algunas redes bloquean WebRTC: si ocurre, probad otra conexión. Mantened abiertos y activos televisión y presentador. No bloqueéis ni suspendáis el ordenador.
 
 Si se corta la conexión, conservad la sala original. Se puede recuperar al recargar la misma dirección de televisión; los móviles conservan su identidad en ese navegador. No creéis una sala nueva para continuar la misma partida. No borréis los datos del navegador. Exportad una copia desde el presentador si queréis conservarla.
 
@@ -56,3 +56,13 @@ Bibliotecas: PeerJS 1.5.4 y QRCode.js 1.0.0, licencias MIT en THIRD_PARTY_LICENS
 La televisión se ajusta al tamaño de pantalla sin scroll. Si un resultado necesita más espacio, se reparte en páginas que cambian solas cada 12 segundos. El presentador puede usar «Página TV ›» y pausar o activar las páginas automáticas desde su móvil. El QR queda fuera del área de juego y se puede ampliar con «QR jugadores».
 
 Desde «Tu guion», descarga «Guion breve (.md)» para tener frases y acciones por prueba. «Ir a los controles» evita recorrer las reglas para dar la salida o cerrar una ronda.
+
+### Si aparece un error de negociación
+
+El error «negotiation of connection … failed» se refiere a la conexión entre dispositivos. No se resuelve cambiando el nombre del jugador. Prueba el mismo wifi que la televisión y mantén su pestaña abierta. La aplicación muestra una pantalla de reintento antes del registro cuando no puede conectar. Los reintentos de un registro conservan su identificador para evitar jugadores duplicados si se pierde la confirmación.
+
+### Activar retransmisión para datos móviles
+
+En la televisión, abre «Conexión con datos». Crea una cuenta en Metered Open Relay y elige su plan gratuito. Genera una credencial TURN dedicada al juego. Copia el enlace de la API de esa credencial (tu aplicación .metered.live, ruta /api/v1/turn/credentials y apiKey de esa credencial). Pégalo en el panel y pulsa «Probar conexión». Solo se puede activar si la prueba obtiene una ruta de retransmisión. «Activar y reconectar sala» recarga la televisión manteniendo la sala. Después, presentador y jugadores deben volver a escanear los nuevos QR para recibir esa misma configuración.
+
+El enlace se conserva en sessionStorage y viaja en el fragmento de los QR; no se guarda en GitHub ni se manda como parámetro al alojamiento estático. El proveedor recibe su propia clave al consultar la API de credenciales. La configuración requiere una cuenta y credencial válidas, y sigue sujeta a la cuota del servicio. No se da por verificado un operador móvil hasta probarlo desde un teléfono real.
