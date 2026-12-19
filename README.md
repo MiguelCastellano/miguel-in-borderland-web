@@ -50,3 +50,9 @@ Si se corta la conexión, conservad la sala original. Se puede recuperar al reca
 Las partidas y claves se generan durante el juego y no se publican en GitHub. Este repositorio contiene únicamente la web pública.
 
 Bibliotecas: PeerJS 1.5.4 y QRCode.js 1.0.0, licencias MIT en THIRD_PARTY_LICENSES.txt.
+
+## Televisión y guion breve
+
+La televisión se ajusta al tamaño de pantalla sin scroll. Si un resultado necesita más espacio, se reparte en páginas que cambian solas cada 12 segundos. El presentador puede usar «Página TV ›» y pausar o activar las páginas automáticas desde su móvil. El QR queda fuera del área de juego y se puede ampliar con «QR jugadores».
+
+Desde «Tu guion», descarga «Guion breve (.md)» para tener frases y acciones por prueba. «Ir a los controles» evita recorrer las reglas para dar la salida o cerrar una ronda.
